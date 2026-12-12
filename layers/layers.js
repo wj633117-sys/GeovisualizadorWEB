@@ -123,10 +123,10 @@ var lyr_Coberturasalud600m_7 = new ol.layer.Vector({
                 declutter: false,
                 source:jsonSource_Coberturasalud600m_7, 
                 style: style_Coberturasalud600m_7,
-                popuplayertitle: 'Cobertura salud (600 m)',
+                popuplayertitle: 'Cobertura salud',
                 interactive: false,
-    title: 'Cobertura salud (600 m)<br />\
-    <img src="styles/legend/Coberturasalud600m_7_0.png" /> Centro de salud a 600 m<br />\
+    title: 'Cobertura salud<br />\
+    <img src="styles/legend/Coberturasalud600m_7_0.png" /> Centro de salud a 1.500 m<br />\
     <img src="styles/legend/Coberturasalud600m_7_1.png" /> Farmacia a 600 m<br />' });
 var format_Coberturaeducacin300m_8 = new ol.format.GeoJSON();
 var features_Coberturaeducacin300m_8 = format_Coberturaeducacin300m_8.readFeatures(json_Coberturaeducacin300m_8, 

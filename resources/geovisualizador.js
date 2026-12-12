@@ -1,6 +1,6 @@
 /* Geovisualizador Urbano · Buenavista
    Interacción de la interfaz propia sobre el mapa de qgis2web (variables globales: map, layersList).
-   Los datos del tablero vienen de resources/indicadores.js (window.INDICADORES), que genera 09_mapa_web.py. */
+   Los datos del tablero vienen de resources/indicadores.js (window.INDICADORES). */
 (function () {
   "use strict";
   var D = window.INDICADORES;
@@ -36,7 +36,7 @@
     "#gv-interruptores-tema": ["Edificaciones", "Uso del suelo", "Susceptibilidad a inundación", "Manzanas",
                                "Cobertura Sentinel-2", "Cuenca del río Buenavista", "Red de drenaje"],
     "#gv-interruptores": ["Equipamientos", "Red vial", "Hidrografía", "Límite de estudio",
-                          "Cobertura educación (300 m)", "Cobertura salud (600 m)"]
+                          "Cobertura educación (300 m)", "Cobertura salud"]
   };
 
   /* ---------- Paneles ---------- */
@@ -262,10 +262,12 @@
       return '<div class="gv-tarjeta"><h3><i class="gv-punto-titulo" style="background:var(--gv-azul)"></i>Accesibilidad a equipamientos</h3>' +
         barra("Educación · radio " + D.edu.radio + " m", D.edu.pct, "var(--gv-azul)",
               num(D.edu.viv) + " de " + num(D.viviendas) + " viviendas · " + D.edu.n + " establecimientos") +
-        barra("Centro de salud · radio " + D.salud.radio + " m", D.salud.pct, "var(--gv-verde)",
+        barra("Centro de salud · radio " + num(D.salud.radio) + " m", D.salud.pct, "var(--gv-verde)",
               D.salud.centro + " · a " + num(D.salud.dist_media / 1000, 2) + " km en promedio (mínimo " + num(D.salud.dist_min) + " m)") +
-        barra("Farmacia · radio " + D.salud.radio + " m", D.salud.farmacia_pct, "#CC79A7", "Único punto de salud dentro del sector") +
-        '<p class="gv-nota">Dentro del sector no hay centro de salud registrado en OpenStreetMap: el más cercano está en La Victoria.</p>' +
+        barra("Hospital · radio " + num(D.salud.hospital_radio) + " m", D.salud.hospital_pct, "var(--gv-rojo)",
+              D.salud.hospital + " (Pasaje) · a " + num(D.salud.hospital_media / 1000, 2) + " km en promedio · " + D.salud.hospital_nivel) +
+        barra("Farmacia · radio " + D.salud.farmacia_radio + " m", D.salud.farmacia_pct, "#CC79A7", "Único punto de salud dentro del sector") +
+        '<p class="gv-nota">Dentro del sector no hay centro de salud registrado en OpenStreetMap: el más cercano está en La Victoria. Radios de salud según la Ordenanza 3457 del DMQ, usada como referencia. Distancias en línea recta.</p>' +
         "</div>" +
         '<div class="gv-tarjeta"><h3><i class="gv-punto-titulo" style="background:var(--gv-verde)"></i>Área verde por habitante</h3>' +
         '<div class="gv-dato-grande"><b>' + num(V.m2_hab, 2) + "</b><span>m² / hab</span></div>" +
@@ -292,7 +294,7 @@
         '<div class="gv-tarjeta"><h3><i class="gv-punto-titulo" style="background:#2B8CBE"></i>Cuenca del río Buenavista</h3>' +
         fila("Área", num(D.cuenca.area_km2, 1) + " km²") + fila("Longitud del cauce", num(D.cuenca.long_cauce_km, 1) + " km") +
         fila("Cota máxima / salida", num(D.cuenca.cota_max) + " / " + num(D.cuenca.cota_min) + " msnm") +
-        fila("Compacidad (Kc)", num(D.cuenca.Kc, 2)) + fila("Factor de forma", num(D.cuenca.factor_forma, 2)) +
+        fila("Compacidad (Kc)", num(D.cuenca.Kc, 2)) + fila("Factor de forma", num(D.cuenca.factor_forma, 3)) +
         fila("Tiempo de concentración", num(D.cuenca.tc_horas, 1) + " h") +
         '<p class="gv-nota">Cuenca alargada y de montaña: la crecida baja rápido desde la cordillera y llega al tramo plano donde está Buenavista.</p></div>';
     }
@@ -313,7 +315,7 @@
     });
     var cob = pestana === "acceso";
     if (cob !== coberturaDeAcceso) {
-      ["Cobertura educación (300 m)", "Cobertura salud (600 m)"].forEach(function (n) {
+      ["Cobertura educación (300 m)", "Cobertura salud"].forEach(function (n) {
         if (capas[n]) capas[n].setVisible(cob);
       });
       coberturaDeAcceso = cob;

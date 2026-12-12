@@ -4,7 +4,7 @@ function categories_Coberturasalud600m_7(feature, value, size, resolution, label
                        labelFont, labelFill, bufferColor, bufferWidth,
                        placement) {
                 var valueStr = (value !== null && value !== undefined) ? value.toString() : 'default';
-                switch(valueStr) {case 'Centro de salud a 600 m':
+                switch(valueStr) {case 'Centro de salud a 1.500 m':
                     return [ new ol.style.Style({
         stroke: new ol.style.Stroke({color: 'rgba(213,94,0,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 1.9}),fill: new ol.style.Fill({color: 'rgba(213,94,0,0.3137254901960784)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,

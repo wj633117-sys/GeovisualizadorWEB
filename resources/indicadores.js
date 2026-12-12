@@ -82,12 +82,18 @@ window.INDICADORES = {
   "dist_media": 294
  },
  "salud": {
-  "radio": 600,
-  "pct": 0.0,
-  "viv": 0,
+  "radio": 1500,
+  "pct": 32.91,
+  "viv": 469,
   "dist_media": 1659,
   "dist_min": 973,
   "centro": "Centro de Salud La Victoria",
+  "hospital": "Hospital San Vicente de Paúl",
+  "hospital_radio": 2000,
+  "hospital_pct": 0.0,
+  "hospital_media": 5251,
+  "hospital_nivel": "accesibilidad baja o muy baja",
+  "farmacia_radio": 600,
   "farmacia_pct": 88.14
  },
  "cuenca": {
@@ -176,6 +182,6 @@ window.INDICADORES = {
  "creditos": [
   "Rol A: Johnny Xavier Romero Silva",
   "Rol B: Edicson Javier Caiminagua Marin",
-  "Fuentes: OpenStreetMap, Overture Maps, Copernicus DEM GLO-30, Esri World Imagery"
+  "Fuentes: OpenStreetMap, Overture Maps, Copernicus DEM GLO-30, Sentinel-2, Esri World Imagery"
  ]
 };
